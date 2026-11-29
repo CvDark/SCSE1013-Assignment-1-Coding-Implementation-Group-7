@@ -4,15 +4,16 @@
 
 using namespace std;
 
-int MAX = 15;
+const int MAX = 15;
 
 int feature1(string SubjectName1[], double FMark[], string grade[], int &total_subject1) {
     // defining variables for feature 1
-
+    
     cout << "Please enter totals subject you have registered for this semester: ";
     cin >> total_subject1;
 
-    int TotalMark[MAX],TotalAssessment,weightage[MAX],mark[MAX];
+    int TotalAssessment,weightage[MAX];
+    double TotalMark[MAX],mark[MAX];
 
     for (int i = 0; i < total_subject1; i++) {
         cout << "Please enter subject's name: ";
@@ -21,7 +22,7 @@ int feature1(string SubjectName1[], double FMark[], string grade[], int &total_s
         cout << "Enter total assessment: ";
         cin >> TotalAssessment;
 
-        for (i = 0; i < TotalAssessment; i++){
+        for (int j = 0; j < TotalAssessment; j++){
             cout << "Enter weightage "<< i <<":";
             cin >> weightage [i];
 
