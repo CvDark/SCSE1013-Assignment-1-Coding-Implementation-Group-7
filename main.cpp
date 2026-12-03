@@ -70,7 +70,7 @@ int feature1(string SubjectName1[], int FMark[], string grade[], int &total_subj
         } else if (FMark[i] >= 30) {
             grade[i] = "D-";
         } else {
-            grade[i] = "F";
+            grade[i] = "E";
         }
     }
     return 0;
