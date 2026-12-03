@@ -26,7 +26,7 @@ int feature1(string SubjectName1[], int FMark[], string grade[], int &total_subj
         cout << "Enter total assessment: "; // for user to enter total assessment for each course
         cin >> TotalAssessment;
 
-    FMark[i] = 0.0;
+        FMark[i] = 0.0;
         //looping to get input for each subject
         for (int j = 1; j <= TotalAssessment; j++) {
         cout << "Enter percentage weightage " << j << ": ";
@@ -132,14 +132,14 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     return 0;
 }
 
-    void displaySummary(string subject1[], int FMark[], string grade1[], int subjects1,string total_subject2[], string grade2[], int credit_hour[], double grade_point[], int subjects2)
+    void displaySummary(string SubjectName1[], int FMark[], string grade1[], int total_subject1, string SubjectName2[], string grade2[], int credit_hour[], double grade_point[], int total_subject2)
 {
     cout << "\n=======================================================================\n";
     cout << "                     ACADEMIC PERFORMANCE SUMMARY\n";
     cout << "=======================================================================\n";
 
     // Check if BOTH Feature 1 and Feature 2 have no records yet
-    if (subjects1 <= 0 && subjects2 <= 0)
+    if (total_subject1 <= 0 && total_subject2 <= 0)
     {
         cout << "\nNo academic records available yet.\n";
         cout << "Please complete Feature 1 or Feature 2 first.\n";
@@ -150,7 +150,7 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     // ---------------------------------------------------------
     // PART 1: Display Feature 1 Summary
     // ---------------------------------------------------------
-    if (subjects1 > 0)
+    if (total_subject1 > 0)
     {
         cout << "\n[ FEATURE 1: SUBJECT MARKS & GRADES ]\n\n";
         cout << left << setw(25) << "Subject"
@@ -158,9 +158,9 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
              << setw(10) << "Grade" << endl;
         cout << "-----------------------------------------------------\n";
 
-        for (int i = 0; i < subjects1; i++)
+        for (int i = 0; i < total_subject1; i++)
         {
-            cout << left << setw(25) << subject1[i]
+            cout << left << setw(25) << SubjectName1[i]
                  << setw(18) << FMark[i]
                  << setw(10) << grade1[i] << endl;
         }
@@ -170,7 +170,7 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     // ---------------------------------------------------------
     // PART 2: Display Feature 2 Summary (only if completed)
     // ---------------------------------------------------------
-    if (subjects2 > 0)
+    if (total_subject2 > 0)
     {
         cout << "\n[ FEATURE 2: SEMESTER GPA SUMMARY ]\n\n";
         cout << fixed << setprecision(2);
@@ -184,9 +184,9 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
         double total_GP = 0;
         int total_CH = 0;
 
-        for (int i = 0; i < subjects2; i++)
+        for (int i = 0; i < total_subject2; i++)
         {
-            cout << left << setw(25) << total_subject2[i]
+            cout << left << setw(25) << SubjectName2[i]
                  << setw(10) << grade2[i]
                  << setw(15) << credit_hour[i]
                  << setw(12) << grade_point[i] << endl;
