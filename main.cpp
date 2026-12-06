@@ -6,74 +6,71 @@
 #include <cctype>
 using namespace std;
 
+// defining array size
 const int MAX = 15;
-
-int feature1(string SubjectName1[], int OverallScore[], string grade[], int &total_subject1) {
-    // defining variables for feature 1
-
-    cout << "Please enter totals subject you have registered for this semester: ";
+// feature1 weight assessment calculator
+            // returning input for features 3 to display
+int feature1(string SubjectName1[], int FMark[], string grade[], int &total_subject1) {
+    
+    cout << "Please enter totals subject you have registered for this semester: "<< endl; // for user to enter total of subject for the semester
     cin >> total_subject1;
 
-    int LabToolMark[MAX], LabCodeMark[MAX], Assign1Mark[MAX], Assign2Mark[MAX], QuizMark[MAX], FEMark[MAX], TestMark[MAX];
-
+    //defining variable
+    int TotalAssessment,weightage[MAX];
+    double TotalMark[MAX],mark[MAX];
+    // looping to get input for every subject
     for (int i = 0; i < total_subject1; i++) {
         cout << "Please enter subject's name: ";
         getline(cin >> ws, SubjectName1[i]); // Use ws to consume any leading whitespace
 
-        cout << "Please enter student Lab Exercise (Tools) mark (in percentage):";
-        cin >> LabToolMark[i];
+        cout << "Enter total assessment: "; // for user to enter total assessment for each course
+        cin >> TotalAssessment;
 
-        cout << "Please enter student Lab Exercise (Code) mark (in percentage):";
-        cin >> LabCodeMark[i];
+        FMark[i] = 0.0;
+        //looping to get input for each subject
+        for (int j = 1; j <= TotalAssessment; j++) {
+        cout << "Enter percentage weightage " << j << ": ";
+        cin >> weightage[j];
 
-        cout << "Please enter student Assignment 1 mark (in percentage):";
-        cin >> Assign1Mark[i];
+        cout << "Enter total mark for weightage " << j << ": ";
+        cin >> TotalMark[j];
 
-        cout << "Please enter student Assignment 2 mark (in percentage):";
-        cin >> Assign2Mark[i];
-
-        cout << "Please enter student total Quiz mark (in percentage):";
-        cin >> QuizMark[i];
-
-        cout << "Please enter student total Test mark (in percentage):";
-        cin >> TestMark[i];
-
-        cout << "Please enter student Final Exam mark (in percentage):";
-        cin >> FEMark[i];
-
-        //calculate overall score
-        OverallScore[i] = LabToolMark[i] + LabCodeMark[i] + Assign1Mark[i] + Assign2Mark[i] + QuizMark[i] + TestMark[i] + FEMark[i];
+        cout << "Enter mark for weightage " << j << ": "<< endl;
+        cin >> mark[j];
+        //calculate final mark
+        FMark[i] += (mark[j] / TotalMark[j]) * weightage[j];
+        }
 
         // START determine grade based on overall score
-        if (OverallScore[i] > 100 || OverallScore[i] < 0) {//check whether the overal score is valid or no
+        if (FMark[i] > 100 || FMark[i] < 0) {//check whether the overal score is valid or no
             cout << "Error: Please enter a valid mark between 0 and 100\n";
             return 1; // Exit the program with an error code
-        } else if (OverallScore[i] >= 90) {
+        } else if (FMark[i] >= 90) {
             grade[i] = "A+";
-        } else if (OverallScore[i] >= 80) {
+        } else if (FMark[i] >= 80) {
             grade[i] = "A";
-        } else if (OverallScore[i] >= 75) {
+        } else if (FMark[i] >= 75) {
             grade[i] = "A-";
-        } else if (OverallScore[i] >= 70) {
+        } else if (FMark[i] >= 70) {
             grade[i] = "B+";
-        } else if (OverallScore[i] >= 65) {
+        } else if (FMark[i] >= 65) {
             grade[i] = "B";
-        } else if (OverallScore[i] >= 60) {
+        } else if (FMark[i] >= 60) {
             grade[i] = "B-";
-        } else if (OverallScore[i] >= 55) {
+        } else if (FMark[i] >= 55) {
             grade[i] = "C+";
-        } else if (OverallScore[i] >= 50) {
+        } else if (FMark[i] >= 50) {
             grade[i] = "C";
-        } else if (OverallScore[i] >= 45) {
+        } else if (FMark[i] >= 45) {
             grade[i] = "C-";
-        } else if (OverallScore[i] >= 40) {
+        } else if (FMark[i] >= 40) {
             grade[i] = "D+";
-        } else if (OverallScore[i] >= 35) {
+        } else if (FMark[i] >= 35) {
             grade[i] = "D";
-        } else if (OverallScore[i] >= 30) {
+        } else if (FMark[i] >= 30) {
             grade[i] = "D-";
         } else {
-            grade[i] = "F";
+            grade[i] = "E";
         }
     }
     return 0;
@@ -132,16 +129,17 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     }
 
     *GPA = total_GP / total_CH;
+    return 0;
 }
 
-    void displaySummary(string subject1[], int OverallScore[], string grade1[], int subjects1,string total_subject2[], string grade2[], int credit_hour[], double grade_point[], int subjects2)
+    void displaySummary(string SubjectName1[], int FMark[], string grade1[], int total_subject1, string SubjectName2[], string grade2[], int credit_hour[], double grade_point[], int total_subject2)
 {
     cout << "\n=======================================================================\n";
     cout << "                     ACADEMIC PERFORMANCE SUMMARY\n";
     cout << "=======================================================================\n";
 
     // Check if BOTH Feature 1 and Feature 2 have no records yet
-    if (subjects1 <= 0 && subjects2 <= 0)
+    if (total_subject1 <= 0 && total_subject2 <= 0)
     {
         cout << "\nNo academic records available yet.\n";
         cout << "Please complete Feature 1 or Feature 2 first.\n";
@@ -152,18 +150,18 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     // ---------------------------------------------------------
     // PART 1: Display Feature 1 Summary
     // ---------------------------------------------------------
-    if (subjects1 > 0)
+    if (total_subject1 > 0)
     {
         cout << "\n[ FEATURE 1: SUBJECT MARKS & GRADES ]\n\n";
         cout << left << setw(25) << "Subject"
-             << setw(18) << "Overall Score"
+             << setw(18) << "Final Mark"
              << setw(10) << "Grade" << endl;
         cout << "-----------------------------------------------------\n";
 
-        for (int i = 0; i < subjects1; i++)
+        for (int i = 0; i < total_subject1; i++)
         {
-            cout << left << setw(25) << subject1[i]
-                 << setw(18) << OverallScore[i]
+            cout << left << setw(25) << SubjectName1[i]
+                 << setw(18) << FMark[i]
                  << setw(10) << grade1[i] << endl;
         }
         cout << "-----------------------------------------------------\n";
@@ -172,7 +170,7 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     // ---------------------------------------------------------
     // PART 2: Display Feature 2 Summary (only if completed)
     // ---------------------------------------------------------
-    if (subjects2 > 0)
+    if (total_subject2 > 0)
     {
         cout << "\n[ FEATURE 2: SEMESTER GPA SUMMARY ]\n\n";
         cout << fixed << setprecision(2);
@@ -186,9 +184,9 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
         double total_GP = 0;
         int total_CH = 0;
 
-        for (int i = 0; i < subjects2; i++)
+        for (int i = 0; i < total_subject2; i++)
         {
-            cout << left << setw(25) << total_subject2[i]
+            cout << left << setw(25) << SubjectName2[i]
                  << setw(10) << grade2[i]
                  << setw(15) << credit_hour[i]
                  << setw(12) << grade_point[i] << endl;
@@ -220,7 +218,7 @@ int additionalfeatures()
     double attendance;                     
 
     cout << "\nPlease enter your subject (END to stop the program): ";                      //Program will end only if the user entered "end"
-    getline(cin, subject);                                                                  //Use getline because there are space in the input
+    getline(cin >> ws, subject);                                                                  // >> ws clears the leftover newline from cin >> choice
     transform(subject.begin(), subject.end(), subject.begin(), ::tolower);                  //To convert user's input into lowercase
 
     while (subject != "end")                                                                //Use while loop to ensure user's can see all subject's percentage
@@ -231,10 +229,10 @@ int additionalfeatures()
             subject == "computer system and organizations" ||
             subject == "discrete structure")
         {
-            cout << "Enter total class for this semester: " << endl;
+            cout << "Enter total class for this semester: ";
             cin >> totalClass;
 
-            cout << "Enter total class you attend for this semester: " << endl;
+            cout << "Enter total class you attend for this semester: ";
             cin >> classAttend;
 
             if (totalClass > 0 && classAttend >= 0 && classAttend <= totalClass)           
@@ -264,7 +262,7 @@ int additionalfeatures()
 
         cin.ignore();                                                                       //Clears leftover input before reading the next line
         cout << "\nPlease enter your subject (END to stop the program): ";                  //Let user enter the input to loop the program
-        getline(cin, subject);                                                              //Use getline because there are space in the input
+        getline(cin >> ws, subject);                                                              // >> ws clears the leftover newline from cin >> choice
         transform(subject.begin(), subject.end(), subject.begin(), ::tolower);              //To convert user's input into lowercase
     }
 
@@ -277,7 +275,7 @@ int additionalfeatures()
 int main() {
     string SubjectName1[MAX];
     string grade1[MAX];
-    int OverallScore[MAX] = {0};
+    int FMark[MAX] = {0};
     int total_subject1 = 0;
 
     // Separate storage for Feature 2
@@ -298,18 +296,25 @@ int main() {
         cout << "|4. Check Exam Attendance Eligibility (Additional Feature)|\n";
         cout << "|5. Exit                                                  |\n";
         cout << "===========================================================\n";
-        cout << "Enter your choice (1-5):";
+        cout << "Enter your choice (1-5): ";
         cin >> choice;
 
         switch (choice) {
             case 1:
-                feature1(SubjectName1, OverallScore, grade1, total_subject1);
+                feature1(SubjectName1,FMark, grade1, total_subject1);
                 break;
             case 2: 
-                feature2(total_subject2, SubjectName2, grade2, credit_hour, grade_point, &GPA);
-                break;
+                cout << "Enter total subjects for GPA calculation (1-" << MAX << "): ";
+                cin >> total_subject2;
+                if (total_subject2 >= 1 && total_subject2 <= MAX) {
+                    feature2(total_subject2, SubjectName2, grade2, credit_hour, grade_point, &GPA);
+                } else {
+                    cout << "Error: Number of subjects must be between 1 and " << MAX << ".\n";
+                    total_subject2 = 0;
+                }
+    break;
             case 3:
-                displaySummary(SubjectName1, OverallScore, grade1, total_subject1,SubjectName2, grade2, credit_hour, grade_point, total_subject2);
+                displaySummary(SubjectName1, FMark, grade1, total_subject1,SubjectName2, grade2, credit_hour, grade_point, total_subject2);
                 break;
             case 4:
                 additionalfeatures();
