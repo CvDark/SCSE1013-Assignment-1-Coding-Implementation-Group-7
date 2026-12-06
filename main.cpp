@@ -178,7 +178,7 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
         cout << left << setw(25) << "Subject"
              << setw(10) << "Grade"
              << setw(15) << "Credit Hour"
-             << setw(10) << "Grade Point" << endl;
+             << setw(12) << "Grade Point" << endl;
         cout << "--------------------------------------------------------------\n";
 
         double total_GP = 0;
@@ -189,7 +189,7 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
             cout << left << setw(25) << SubjectName2[i]
                  << setw(10) << grade2[i]
                  << setw(15) << credit_hour[i]
-                 << setw(10) << grade_point[i] << endl;
+                 << setw(12) << grade_point[i] << endl;
 
             total_GP += credit_hour[i] * grade_point[i];
             total_CH += credit_hour[i];
