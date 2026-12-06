@@ -153,14 +153,14 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
     if (total_subject1 > 0)
     {
         cout << "\n[ FEATURE 1: SUBJECT MARKS & GRADES ]\n\n";
-        cout << left << setw(40) << "Subject"
+        cout << left << setw(25) << "Subject"
              << setw(18) << "Final Mark"
              << setw(10) << "Grade" << endl;
         cout << "-----------------------------------------------------\n";
 
         for (int i = 0; i < total_subject1; i++)
         {
-            cout << left << setw(40) << SubjectName1[i]
+            cout << left << setw(25) << SubjectName1[i]
                  << setw(18) << FMark[i]
                  << setw(10) << grade1[i] << endl;
         }
@@ -175,10 +175,10 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
         cout << "\n[ FEATURE 2: SEMESTER GPA SUMMARY ]\n\n";
         cout << fixed << setprecision(2);
 
-        cout << left << setw(40) << "Subject"
+        cout << left << setw(25) << "Subject"
              << setw(10) << "Grade"
              << setw(15) << "Credit Hour"
-             << setw(15) << "Grade Point" << endl;
+             << setw(10) << "Grade Point" << endl;
         cout << "--------------------------------------------------------------\n";
 
         double total_GP = 0;
@@ -186,10 +186,10 @@ int feature2(int total_subject2, string SubjectName2[], string grade2[], int cre
 
         for (int i = 0; i < total_subject2; i++)
         {
-            cout << left << setw(40) << SubjectName2[i]
+            cout << left << setw(25) << SubjectName2[i]
                  << setw(10) << grade2[i]
                  << setw(15) << credit_hour[i]
-                 << setw(15) << grade_point[i] << endl;
+                 << setw(10) << grade_point[i] << endl;
 
             total_GP += credit_hour[i] * grade_point[i];
             total_CH += credit_hour[i];
